@@ -1,0 +1,58 @@
+#include <iostream>
+using namespace std;
+
+class hello{
+
+    public:
+    int data;
+    hello *address;
+
+    hello(int data){
+        this->data=data;
+        address=NULL;
+    }
+};
+
+
+int main(){
+
+    hello *head=new hello(10);
+    hello * second=new hello(20);
+    hello * third=new hello(30);
+    hello *fourth=new hello(40);
+
+    hello *newhead=new hello(01);
+
+    hello *middle=new hello(25);
+
+
+    head->address=second;
+    second->address=third;
+    third->address=fourth;
+
+
+    newhead->address=head;
+
+    //for adding the middle node in the 2nd and 3rd 
+    second->address=middle;
+    middle->address=third;
+
+    cout<<"Value of pointer "<<head->data<<endl;
+    cout<<"Value of pointer "<<second->data<<endl;
+    cout<<"Value of pointer "<<third->data<<endl;
+    cout<<"Value of pointer "<<fourth->data<<endl;
+
+    cout<<"Address to the next pointer "<<head->address<<endl;
+    cout<<"Actual address of the pointer "<<second<<endl;
+
+    cout<<"Traversing through the Linked list "<<endl;
+
+    hello *temp=newhead;
+
+    while(temp!=NULL){
+        cout<<" Data : "<<temp->data<<endl;
+        temp=temp->address;
+    }
+
+
+}
