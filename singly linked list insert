@@ -1,0 +1,66 @@
+#include <iostream>
+using namespace std;
+
+class Node{
+
+    public:
+        int data;
+        Node* address;
+
+        Node(int data){
+            this->data=data;
+            address=NULL;
+        }
+
+};
+
+    void enter(Node *head,int value,int ini){
+
+        Node* temp=head;
+
+        Node* hello=new Node(value);
+
+        int count=1;
+
+        while(count!=ini-1){
+
+            temp=temp->address;
+            count++;
+
+        }
+
+        hello->address=temp->address;
+        temp->address=hello;
+
+
+    }
+
+int main()
+{
+
+    Node *head=new Node(10);
+    Node *second=new Node(20);
+    Node *third=new Node(30);
+    Node *fourth=new Node(40);
+    Node *fifth=new Node(50);
+
+    head->address=second;
+    second->address=third;
+    third->address=fourth;
+    fourth->address=fifth;
+
+
+
+    Node* temp=head;
+
+    enter(head,25,3);
+
+    while(temp!=NULL)
+    {
+
+        cout<<temp->data<<" , ";
+        temp=temp->address;
+
+    }
+
+}
