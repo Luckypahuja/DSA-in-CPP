@@ -1,0 +1,84 @@
+#include <iostream>
+#include <stack>
+using namespace std;
+
+
+class stackclass
+{
+
+    public:
+    int *arr;
+    int capacity;
+    int top;
+
+    stackclass(int c){
+
+        this->arr=new int[c];
+        capacity=c;
+        top=-1;
+    }
+
+    void add(int data){
+        if(top==capacity-1){
+            cout<<"Stack is overflow"<<endl;
+            return;
+        }
+        top++;
+        arr[top]=data;
+    }
+
+    void remove(){
+        
+        if(top==-1){
+            cout<<"Stack is underflow"<<endl;
+            return;
+        }
+        top--;
+    }
+
+    int topelement(){
+        return arr[top];
+    }
+
+    void backtrack(){
+        for(int i=top;i>=0;i--){
+            cout<<arr[i]<<" , ";
+           
+        }
+    }
+
+    void copystack(stack<int>& s1){
+        for(int i=top;i>=0;i--){
+            s1.push(arr[i]);
+        }
+    }
+
+};
+
+int main(){
+
+    stack<int> s1;
+    int n;
+    cout<<" Enter the capacity for the array "<<endl;
+    cin>>n;
+    
+    stackclass s(n);
+
+    s.add(10);
+    s.add(20);
+    s.add(30);
+    s.add(40);
+
+    s.backtrack();
+
+    s.copystack(s1);
+cout<<"Copied stack "<<endl;
+    while(!s1.empty()){
+        cout<<s1.top()<<" , ";
+        s1.pop();
+    }
+   
+
+}
+
+
