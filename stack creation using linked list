@@ -1,0 +1,55 @@
+#include <iostream>
+#include <list>
+using namespace std;
+
+class stack {
+
+    public:
+    list <int> l;
+
+    void addelement(int value){
+
+        l.push_back(value);
+    }
+
+    void removefirst(){
+        l.pop_front();
+    }
+    
+    void removelast(){
+        l.pop_back();
+    }
+
+    int firstelement(){
+       return l.front();
+    }
+
+    int lastelement(){
+        return l.back();
+    }
+
+
+};
+
+int main(){
+
+    stack s1;
+    s1.addelement(10);
+    s1.addelement(20);
+    s1.addelement(30);
+    s1.addelement(40);
+
+    s1.removefirst();
+    s1.removelast();
+
+    for(int i:s1.l){
+        cout<< i <<" , " <<&i<< " , ";
+
+    }
+     
+
+    cout<<endl;
+    cout<<" Printing the first element of the list "<<s1.firstelement();
+    
+
+}
