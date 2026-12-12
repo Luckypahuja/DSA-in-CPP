@@ -1,0 +1,50 @@
+#include <iostream>
+#include <stack>
+using namespace std;
+
+    void removeatanay(stack<int> &s1, stack<int> &s2,int ini)
+    {
+
+        int count=1;
+
+        while(count!=ini){
+            s2.push(s1.top());
+            s1.pop();
+            count++;
+        }
+        s1.pop();
+
+        while(!s2.empty()){
+            s1.push(s2.top());
+            s2.pop();
+        }
+
+    }
+
+int main()
+{
+
+    stack<int> s1;
+    stack<int> s2;
+
+    s1.push(10);
+    s1.push(20);
+    s1.push(30);
+    s1.push(40);
+    s1.push(50);
+
+
+    addingatany(s1,s2,3,25);
+
+
+    cout<<endl<<"S1 after removing bottom element "<<endl;
+
+    removeatanay(s1,s2,4);
+
+    while(!s1.empty()){
+        cout<<s1.top()<<" , ";
+        s1.pop();
+    }    
+}
+
+
