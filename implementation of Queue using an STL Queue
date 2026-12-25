@@ -1,0 +1,21 @@
+#include <iostream>
+#include <queue>
+using namesapce std;
+
+// implementation of Queue using an STL inbuilt Queue
+
+int main()
+{
+
+    queue<int> q;
+
+    q.push(10);
+    q.push(20);
+    q.pop();
+    
+    while(!q.empty()){
+        cout<<q.front();
+        q.pop();
+
+    }
+} 
