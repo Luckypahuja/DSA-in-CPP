@@ -1,0 +1,82 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+// Implementation of Queue using Vector/Array 
+
+class Queue1{
+    
+    public:
+    vector<int> v;
+
+    int front=-1;
+    int back=-1;
+
+    Queue1(vector<int> &v){
+
+    }
+
+    void addelement(int value){
+        v.push_back(value);
+        back++;
+
+         if(back==0){
+        front=0;
+    }
+    }
+
+   
+
+    void remove(){
+        if(front==-1 || front>back ){
+            cout<<"No element exists";
+        }
+        else{
+        front++;
+        }
+    }
+    
+
+    bool isempty(){
+        if(front==-1 || front>back){
+        return true;
+    }
+
+      return false;
+        
+    }
+
+    void backtracking(){
+        while(front<=back){
+            
+            cout<<v[front]<<" , ";
+            front++;
+
+        }
+    }
+
+};
+
+
+int main()
+{
+
+    vector<int> v1;
+
+    Queue1 t(v1);
+
+    t.addelement(10);
+    t.addelement(20);
+    t.addelement(30);
+    t.addelement(40);
+    t.addelement(50);
+    t.addelement(60);
+    t.addelement(70);
+
+    t.remove();
+
+    t.backtracking();
+
+    cout<<t.isempty();
+
+}
+
