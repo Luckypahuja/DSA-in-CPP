@@ -1,0 +1,79 @@
+#include <iostream>
+using namespace std;
+
+// Creation of Queue using the Linked List
+
+class Node{
+    public:
+
+    int data;
+    Node* address;
+
+    Node(int data){   //Calling the constructor
+        this->data=data;
+        address=NULL;
+    }
+
+};
+
+class Queue
+{
+    public:
+
+    Node* front=NULL;
+    Node* rear=NULL;
+    
+
+    void addelement(int data){
+        Node* n=new Node(data);
+        
+        if(front==NULL && rear==NULL){
+        front=n;
+        rear=n;
+        }
+        else{
+        rear->address=n;
+        rear=n;
+        
+        }
+    }
+
+    void deque(){
+        if(front==NULL){
+            cout<<"Queue is empty";
+            return;
+        }
+        if(front==NULL){
+            rear=NULL;
+        }
+
+        front=front->address;
+    }
+
+    bool isempty(){
+        if(front==NULL){
+            return true;
+        }
+        return false;
+    }
+};
+
+int main()
+{
+
+    Queue q1;
+    q1.addelement(10);
+    q1.addelement(20);
+    q1.addelement(30);
+    q1.addelement(40);
+
+    q1.deque();
+
+    cout<<q1.isempty()<<endl ;
+
+    while(q1.front!=NULL){
+        cout<<q1.front->data<<" , ";
+        q1.front=q1.front->address;
+    }
+
+}
