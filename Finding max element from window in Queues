@@ -1,0 +1,42 @@
+#include <iostream> 
+#include <queue>
+#include <dequeue>
+using namespace std;
+#include <deque>
+
+int main()
+{
+
+    deque<int> d1;
+    d1.push_back(10);
+    d1.push_back(120);
+    d1.push_back(300);
+    d1.push_back(40);
+    d1.push_back(-10);
+    d1.push_back(25);
+    d1.push_back(2);
+    d1.push_front(5);
+    d1.push_front(1);
+
+    int size=d1.size();
+    int k=3;
+    
+    queue<int> q1;
+
+    for(int i=0;i<=size-k;i++){
+        int maxi=d1[i];
+        for(int j=i;j<k+i;j++){
+            if(d1[j]>maxi){
+                maxi=d1[j];
+            }
+            
+        }
+         q1.push(maxi);
+    }
+
+    while(!q1.empty()){
+        cout<<q1.front()<<" , ";
+        q1.pop();
+    }
+
+}
