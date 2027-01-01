@@ -1,0 +1,46 @@
+int middleelement(queue<int> q1){
+
+    int size1=q1.size();
+    int middle=0;
+    int sol=0;
+
+    if(q1.empty()==true || q1.size()==0){
+        return -1;
+    }
+
+    if(size1%2==0){
+        middle=size1/2;
+    }
+
+    else{
+        middle=(size1/2)+1;
+    }
+
+    if(q1.size()==1){
+        sol=q1.front();
+    }
+
+    else{
+    while(q1.size()!=middle){
+        q1.pop();
+    }
+}
+
+    sol=q1.front();
+
+    return sol;
+}
+
+int main(){
+    queue<int> q1;
+    q1.push(10);
+    q1.push(20);
+    q1.push(30);
+     q1.push(40);
+     q1.push(50);
+    q1.push(60);
+
+    int ans=middleelement(q1);
+    cout<<"Middle Element is: "<<ans;
+
+}
